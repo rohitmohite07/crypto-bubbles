@@ -1,33 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import * as d3 from "d3";
-import axios from "axios";
 import "../pages/CryptoBubbles.css";
-// import {
-//   Sparklines,
-//   SparklinesBars,
-//   SparklinesCurve,
-//   SparklinesLine,
-//   SparklinesReferenceLine,
-//   SparklinesSpots,
-// } from "react-sparklines";
+
 import SparklineChart from "../components/SparklineChart";
-
-// const getDaysFromRange = (range) => {
-//   console.log("range in getDaysFromRange", range);
-
-//   switch (range) {
-//     case "1d":
-//       return 1;
-//     case "1w":
-//       return 7;
-//     case "month":
-//       return 30;
-//     case "1y":
-//       return 365;
-//     default:
-//       return 7;
-//   }
-// };
 
 const CryptoBubbles = ({
   height,
@@ -301,7 +276,9 @@ const CryptoBubbles = ({
     const priceChanges = data.map((d) => Math.abs(d.price_change || 0));
 
     // 3. Count high price change entries
-    const highChangeCount = priceChanges.filter((change) => change >= 1).length;
+    const highChangeCount = priceChanges.filter(
+      (change) => change >= 10
+    ).length;
     const highChangeRatio = highChangeCount / data.length;
 
     // 4. Adjust radius scale based on market activity

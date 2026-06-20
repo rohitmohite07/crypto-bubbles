@@ -204,7 +204,7 @@ const CryptoBubbles = ({
         // Add a new force that pushes nodes away from the clicked point
         simulationRef.current.force(
           "repel",
-          d3.forceManyBody().strength(-300).distanceMin(50).distanceMax(100)
+          d3.forceManyBody().strength(-300).distanceMin(50).distanceMax(100),
         );
 
         simulationRef.current.force(
@@ -214,7 +214,7 @@ const CryptoBubbles = ({
               const dx = d.x - clickX;
               return d.x + (dx || Math.random() - 0.5);
             })
-            .strength(0.1)
+            .strength(0.1),
         );
 
         simulationRef.current.force(
@@ -224,7 +224,7 @@ const CryptoBubbles = ({
               const dy = d.y - clickY;
               return d.y + (dy || Math.random() - 0.5);
             })
-            .strength(0.1)
+            .strength(0.1),
         );
 
         simulationRef.current.alpha(0.7).restart();
@@ -260,16 +260,16 @@ const CryptoBubbles = ({
       baseMaxRadius = 40;
     } else if (currentWidth <= 1024) {
       baseMinRadius = 15;
-      baseMaxRadius = 70;
+      baseMaxRadius = 60;
     } else if (currentWidth <= 1536) {
-      baseMinRadius = 25;
-      baseMaxRadius = 90;
+      baseMinRadius = 20;
+      baseMaxRadius = 70;
     } else if (currentWidth <= 1920) {
       baseMinRadius = 35;
-      baseMaxRadius = 120;
+      baseMaxRadius = 110;
     } else {
       baseMinRadius = 50;
-      baseMaxRadius = 150;
+      baseMaxRadius = 140;
     }
 
     // 2. Calculate price changes
@@ -277,7 +277,7 @@ const CryptoBubbles = ({
 
     // 3. Count high price change entries
     const highChangeCount = priceChanges.filter(
-      (change) => change >= 10
+      (change) => change >= 10,
     ).length;
     const highChangeRatio = highChangeCount / data.length;
 
@@ -333,7 +333,7 @@ const CryptoBubbles = ({
                 : base * 1.15;
             })
             .style("fill", (d) =>
-              d.price_change >= 0 ? "url(#greenGradient)" : "url(#redGradient)"
+              d.price_change >= 0 ? "url(#greenGradient)" : "url(#redGradient)",
             )
 
             .style("stroke", (d) => {
@@ -349,10 +349,10 @@ const CryptoBubbles = ({
           g.append("image")
             .attr("xlink:href", (d) => d.image)
             .attr("width", (d) =>
-              radiusScale(Math.abs(d.price_change / 2 || 0))
+              radiusScale(Math.abs(d.price_change / 2 || 0)),
             )
             .attr("height", (d) =>
-              radiusScale(Math.abs(d.price_change / 2 || 0))
+              radiusScale(Math.abs(d.price_change / 2 || 0)),
             )
             .attr("class", (d) => {
               return Math.abs(d.price_change) <= 0.1
@@ -379,13 +379,13 @@ const CryptoBubbles = ({
               (d) =>
                 `${Math.min(
                   radiusScale(Math.abs(d.price_change || 0)) / 3.2,
-                  15
-                )}px`
+                  15,
+                )}px`,
             )
             .style("pointer-events", "none")
             .text((d) => d.symbol?.toUpperCase())
             .style("display", (d) =>
-              Math.abs(d.price_change) <= 0.1 ? "none" : "block"
+              Math.abs(d.price_change) <= 0.1 ? "none" : "block",
             );
 
           // ALWAYS SHOW % CHANGE
@@ -399,8 +399,8 @@ const CryptoBubbles = ({
               (d) =>
                 `${Math.min(
                   radiusScale(Math.abs(d.price_change || 0)) / 4,
-                  16
-                )}px`
+                  16,
+                )}px`,
             )
             .style("pointer-events", "none")
             .text((d) => {
@@ -431,7 +431,7 @@ const CryptoBubbles = ({
               return isGainer ? "#00FF00" : "#FF0000";
             })
             .style("fill", (d) =>
-              d.price_change >= 0 ? "url(#greenGradient)" : "url(#redGradient)"
+              d.price_change >= 0 ? "url(#greenGradient)" : "url(#redGradient)",
             );
 
           update.select("text.symbol").text((d) => d.symbol?.toUpperCase());
@@ -448,10 +448,10 @@ const CryptoBubbles = ({
             .transition()
             .duration(500)
             .attr("width", (d) =>
-              radiusScale(Math.abs(d.price_change / 2 || 0))
+              radiusScale(Math.abs(d.price_change / 2 || 0)),
             )
             .attr("height", (d) =>
-              radiusScale(Math.abs(d.price_change / 2 || 0))
+              radiusScale(Math.abs(d.price_change / 2 || 0)),
             );
           // .style("display", (d) =>
           //   Math.abs(d.price_change) <= 0.1 ? "none" : "block"
@@ -467,7 +467,7 @@ const CryptoBubbles = ({
 
           return update;
         },
-        (exit) => exit.remove()
+        (exit) => exit.remove(),
       );
     animationFrameRef.current = requestAnimationFrame(animate);
 
@@ -792,11 +792,15 @@ const CryptoBubbles = ({
               <div className="flex gap-5 text-sm">
                 <p>
                   Day Low :{" "}
-                  <span className="text-red-400">${currentCoin.dayLow}</span>{" "}
+                  <span className="text-red-400">
+                    ${currentCoin.dayLow}
+                  </span>{" "}
                 </p>
                 <p>
                   Day High :{" "}
-                  <span className="text-green-400">${currentCoin.dayHigh}</span>{" "}
+                  <span className="text-green-400">
+                    ${currentCoin.dayHigh}
+                  </span>{" "}
                 </p>
               </div>
             </div>
